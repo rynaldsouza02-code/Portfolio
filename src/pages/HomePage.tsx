@@ -14,6 +14,7 @@ import {
   STORY_CHAPTERS,
 } from '../data/portfolioData';
 import { ProjectModal } from '../components/ProjectModal';
+import { ResumeModal } from '../components/ResumeModal';
 
 interface HomePageProps {
   onOpenHireModal: () => void;
@@ -53,6 +54,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [openingDoorSlug, setOpeningDoorSlug] = useState<string | null>(null);
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [paintPos, setPaintPos] = useState<{ x: number; y: number; active: boolean }>({
     x: 50,
     y: 45,
@@ -543,7 +545,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="relative z-10 mt-7 flex flex-wrap gap-2.5">
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => setResumeOpen(true)}
                   className="chip-pill inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[var(--fg)] cursor-pointer"
                 >
                   <Printer className="h-3.5 w-3.5" />
@@ -721,6 +723,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </main>
   );
 };
