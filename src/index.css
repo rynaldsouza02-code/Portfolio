@@ -1,0 +1,412 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+:root {
+  --background: #E8E4E0;
+  --fg: #1A1818;
+  --fg-rgb: 26, 24, 24;
+  --muted: #857878;
+  --subtle: #B5A8A8;
+  --line: #D5CDCA;
+  --surface: #DED8D4;
+  --surface-2: #D3CBC8;
+  --panel: #F0ECE9;
+  --story-bg: #F4F1EE;
+  --card: #F3F0EC;
+  --card-line: rgba(26, 24, 24, 0.1);
+  --accent: #6B5C5C;
+  --accent-deep: #6B4F4F;
+  --chip-bg: rgba(242, 238, 235, 0.5);
+  --chip-hover: rgba(242, 238, 235, 0.85);
+  --chip-line: rgba(196, 176, 176, 0.45);
+  --btn-bg: #1A1818;
+  --btn-fg: #E8E4E0;
+  --btn-badge-bg: #E8E4E0;
+  --btn-badge-fg: #1A1818;
+  --hero-grad: radial-gradient(120% 90% at 62% 30%, #EEEAE6 0%, #E8E4E0 52%, #D8CDCA 100%);
+  --live-green: #8FBF7A;
+  --e-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-pill: 9999px;
+  --radius-card: 2rem;
+  --radius-card-sm: 1.25rem;
+  --radius-control: 0.875rem;
+  --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+html[data-mode="dark"] {
+  --background: #1A1818;
+  --fg: #E8E4E0;
+  --fg-rgb: 232, 228, 224;
+  --muted: #A49797;
+  --subtle: #6E6262;
+  --line: rgba(196, 176, 176, 0.16);
+  --surface: #252121;
+  --surface-2: #302A2A;
+  --panel: #221F1F;
+  --story-bg: #171515;
+  --card: #232020;
+  --card-line: rgba(196, 176, 176, 0.14);
+  --accent: #D9C6C6;
+  --accent-deep: #D9C6C6;
+  --chip-bg: rgba(196, 176, 176, 0.06);
+  --chip-hover: rgba(196, 176, 176, 0.12);
+  --chip-line: rgba(196, 176, 176, 0.16);
+  --btn-bg: #E8E4E0;
+  --btn-fg: #1A1818;
+  --btn-badge-bg: #1A1818;
+  --btn-badge-fg: #E8E4E0;
+  --hero-grad: radial-gradient(120% 90% at 62% 30%, #2A2525 0%, #1F1C1C 48%, #141212 100%);
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--fg);
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--fg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.11em;
+}
+
+/* View Transition crossfade for pull-cord toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Container shell matching 88rem max & generous desktop gutters */
+.shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .shell {
+    padding-left: 5.5rem;
+    padding-right: 5.5rem;
+  }
+}
+
+/* Header scroll states & spring hover */
+.hdr {
+  transition: transform 0.35s var(--e-soft),
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.hdr.stuck {
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.hdr.away {
+  transform: translateY(-110%);
+}
+
+.nav-spring {
+  transition: transform 0.25s var(--e-soft), opacity 0.25s ease, color 0.25s ease;
+}
+
+.nav-spring:hover {
+  transform: translateY(-2px);
+}
+
+/* Theme tokens helper classes */
+.btn-primary-pill {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border-radius: var(--radius-pill);
+}
+
+.btn-primary-pill .badge-circle {
+  background: var(--btn-badge-bg);
+  color: var(--btn-badge-fg);
+}
+
+.btn-secondary-pill {
+  border: 1px solid rgba(var(--fg-rgb), 0.18);
+  color: var(--fg);
+  border-radius: var(--radius-pill);
+}
+
+.btn-secondary-pill:hover {
+  border-color: rgba(var(--fg-rgb), 0.42);
+  background: rgba(var(--fg-rgb), 0.04);
+}
+
+.chip-pill {
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-line);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(8px);
+}
+
+.chip-pill:hover {
+  background: var(--chip-hover);
+}
+
+/* Hero radial atmosphere + subtle top/bottom vignette */
+.hero-surface {
+  background: var(--hero-grad);
+  border-radius: 0 0 2rem 2rem;
+}
+
+.hero-vignette {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, transparent 18%, transparent 82%, rgba(0, 0, 0, 0.07) 100%);
+}
+
+html[data-mode="dark"] .hero-vignette {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.26) 0%, transparent 22%, transparent 80%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* Cutout portrait entrance + hover ability card lift */
+@keyframes figEnter {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fig {
+  animation: figEnter 1.15s var(--e-soft) 120ms both;
+}
+
+.fig__card {
+  background: rgba(26, 24, 24, 0.72);
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s var(--e-soft), background-color 0.3s ease;
+}
+
+.fig:hover .fig__card {
+  transform: translateY(-3px);
+  background: rgba(26, 24, 24, 0.88);
+}
+
+/* 3D Tilted Spiral Flip-Calendar (.cal) matching therishithakor.com */
+.cal {
+  perspective: 42rem;
+  perspective-origin: 30% 0%;
+}
+
+.cal__body {
+  position: relative;
+  transform: rotateX(10deg) rotateY(-9deg);
+  transform-style: preserve-3d;
+  transition: transform 0.55s var(--e-soft);
+}
+
+.cal:hover .cal__body {
+  transform: rotateX(6deg) rotateY(-4deg);
+}
+
+.cal__stand {
+  position: absolute;
+  inset: 0.35rem -0.25rem -0.55rem 0.25rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(165deg, #3a3a3a, #141414 40%, #050505);
+  transform: translateZ(-0.4rem);
+  box-shadow: 0 22px 38px rgba(0, 0, 0, 0.22);
+}
+
+.cal__page {
+  position: relative;
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, #fbfaf7 0%, #f2f0eb 100%);
+  color: #1A1818;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 2px 0 #d8d4cb,
+    0 4px 0 #f6f4ef,
+    0 6px 0 #d0cbc1,
+    0 8px 0 #f2f0ea,
+    0 10px 0 #c8c3b8,
+    0 12px 0 #e9e6df,
+    0 15px 0 #aaa498,
+    0 20px 32px rgba(26, 24, 24, 0.14);
+}
+
+@keyframes leafFlipDown {
+  0% {
+    transform: translateZ(0.05rem) rotateX(0deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translateZ(0.05rem) rotateX(-115deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateZ(0.05rem) rotateX(-168deg);
+    opacity: 0;
+  }
+}
+
+.cal__leaf-flip {
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  animation: leafFlipDown 0.58s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+}
+
+/* Doors plaster texture backdrop + subtle wall illumination */
+.doors-surface {
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% 56%, rgba(255, 252, 248, 0.45) 0%, transparent 72%),
+    radial-gradient(rgba(var(--fg-rgb), 0.03) 1px, transparent 0);
+  background-size: 100% 100%, 18px 18px;
+}
+
+html[data-mode="dark"] .doors-surface {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% 56%, rgba(255, 245, 235, 0.06) 0%, transparent 72%),
+    radial-gradient(rgba(var(--fg-rgb), 0.03) 1px, transparent 0);
+  background-size: 100% 100%, 18px 18px;
+}
+
+/* Door panel fluted slats & 3D swing */
+.door-panel {
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.door-flutes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.055) 0px,
+    rgba(255, 255, 255, 0.055) 1.5px,
+    rgba(0, 0, 0, 0.16) 1.5px,
+    rgba(0, 0, 0, 0.16) 5.5px
+  );
+}
+
+.door-card-wrap {
+  transition: opacity 0.4s ease, filter 0.4s ease, transform 0.45s var(--e-soft);
+}
+
+.doors-dimmed .door-card-wrap:not(.is-active) {
+  opacity: 0.045;
+  filter: saturate(0.15);
+}
+
+.door-card-wrap.is-active .door-panel {
+  transform: perspective(900px) rotateY(-14deg);
+}
+
+.door-card-wrap.is-opening .door-panel {
+  transform: perspective(900px) rotateY(-76deg);
+}
+
+.door-card-wrap.is-opening {
+  transform: scale(1.04);
+}
+
+/* Story diagonal weave backdrop */
+.story-surface {
+  background-color: var(--story-bg);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(var(--fg-rgb), 0.02) 0px,
+      rgba(var(--fg-rgb), 0.02) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    radial-gradient(circle at 12% 18%, rgba(196, 176, 176, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(143, 191, 122, 0.12) 0%, transparent 42%);
+}
+
+/* Odometer rolling digit column */
+.odometer-col {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1em;
+  vertical-align: bottom;
+}
+
+.odometer-strip {
+  display: flex;
+  flex-direction: column;
+  transition-property: transform;
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.odometer-strip span {
+  height: 1em;
+  line-height: 1em;
+  display: block;
+}
+
+/* Sticky overlapping project cards (/web-developer & /work style) */
+.sticky-stack-card {
+  position: sticky;
+  top: calc(78px + var(--i, 0) * 14px);
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 28px;
+  transform-origin: 50% 0%;
+  will-change: transform;
+  overflow: hidden;
+  transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+}
+
+/* Smooth reveal */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rv {
+  animation: revealUp 0.8s var(--e-soft) both;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
